@@ -5,6 +5,8 @@ import KeyboardArrowDown from "mdi-react/KeyboardArrowDownIcon"
 import { type FC, useCallback, useState } from "react"
 import { hasFSAccess } from "../../actions/file"
 import { useExport } from "../../features/export/hooks/useExport"
+import { Export3mf } from "../../features/gcode-export/Export3mf"
+import type { GcodeFile } from "../../features/gcode-export/hooks/useExportGcode"
 import { useExportGcode } from "../../features/gcode-export/hooks/useExportGcode"
 import { Localized } from "../../localize/useLocalization"
 import { FileMenu } from "./FileMenu"
@@ -13,7 +15,8 @@ import { Tab } from "./Navigation"
 
 export const FileMenuButton: FC = () => {
   const { exportSong } = useExport()
-  const { exportGcode } = useExportGcode()
+  const [file, setFile] = useState<GcodeFile | null>(null)
+  const { exportGcode, buildGcode } = useExportGcode()
   const theme = useTheme()
   const [isOpen, setOpen] = useState(false)
 
@@ -26,36 +29,43 @@ export const FileMenuButton: FC = () => {
   }, [exportSong])
 
   return (
-    <Menu
-      open={isOpen}
-      onOpenChange={setOpen}
-      trigger={
-        <Tab id="tab-file">
-          <span style={{ marginLeft: "0.25rem" }}>
-            <Localized name="file" />
-          </span>
-          <KeyboardArrowDown style={{ width: "1rem", marginLeft: "0.25rem" }} />
-        </Tab>
-      }
-    >
-      {hasFSAccess ? <FileMenu /> : <LegacyFileMenu />}
-
-      <MenuDivider />
-
-      <SubMenu
+    <>
+      {" "}
+      <Menu
+        open={isOpen}
+        onOpenChange={setOpen}
         trigger={
-          <MenuItem>
-            <Localized name="export" />
-            <ChevronRight
-              style={{ marginLeft: "auto", fill: theme.tertiaryTextColor }}
+          <Tab id="tab-file">
+            <span style={{ marginLeft: "0.25rem" }}>
+              <Localized name="file" />
+            </span>
+            <KeyboardArrowDown
+              style={{ width: "1rem", marginLeft: "0.25rem" }}
             />
-          </MenuItem>
+          </Tab>
         }
       >
-        <MenuItem onClick={onClickExportWav}>WAV</MenuItem>
-        <MenuItem onClick={onClickExportMp3}>MP3</MenuItem>
-        <MenuItem onClick={exportGcode}>G-code</MenuItem>
-      </SubMenu>
-    </Menu>
+        {hasFSAccess ? <FileMenu /> : <LegacyFileMenu />}
+
+        <MenuDivider />
+
+        <SubMenu
+          trigger={
+            <MenuItem>
+              <Localized name="export" />
+              <ChevronRight
+                style={{ marginLeft: "auto", fill: theme.tertiaryTextColor }}
+              />
+            </MenuItem>
+          }
+        >
+          <MenuItem onClick={onClickExportWav}>WAV</MenuItem>
+          <MenuItem onClick={onClickExportMp3}>MP3</MenuItem>
+          <MenuItem onClick={exportGcode}>G-code</MenuItem>
+          <MenuItem onClick={() => setFile(buildGcode())}>3MF…</MenuItem>
+        </SubMenu>
+      </Menu>
+      {file && <Export3mf file={file} close={() => setFile(null)} />}
+    </>
   )
 }

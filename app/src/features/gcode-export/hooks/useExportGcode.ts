@@ -8,6 +8,7 @@ import type { Voice } from "../lib/voice"
 import { useTrackVoices } from "./useTrackVoices"
 
 export type GcodeFile = {
+  seconds: number
   text: string
   fileName: string
 }
@@ -44,7 +45,11 @@ export const useExportGcode = () => {
       return null
     }
 
-    return { text: result.text, fileName: gcodeFileName(song) }
+    return {
+      seconds: result.musicLong,
+      text: result.text,
+      fileName: gcodeFileName(song),
+    }
   }, [assignment, assignmentCount, getSong, toast])
 
   /** Web export: downloads the file. */
