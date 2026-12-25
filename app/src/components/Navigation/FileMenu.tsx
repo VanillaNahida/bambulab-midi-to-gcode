@@ -6,7 +6,7 @@ import { useSongFile } from "../../hooks/useSongFile"
 import { envString } from "../../localize/envString"
 import { Localized } from "../../localize/useLocalization"
 
-export const FileMenu: FC = () => {
+export const FileMenu: FC<{ onExport3mf: () => void }> = ({ onExport3mf }) => {
   const { fileHandle } = useSong()
   const { createNewSong, openSong, saveSong, saveAsSong, downloadSong } =
     useSongFile()
@@ -43,6 +43,7 @@ export const FileMenu: FC = () => {
       <MenuDivider />
 
       <MenuItem onClick={exportGcode}>Save as G-code</MenuItem>
+      <MenuItem onClick={onExport3mf}>Save as 3MF</MenuItem>
     </>
   )
 }

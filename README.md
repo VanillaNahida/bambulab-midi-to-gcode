@@ -1,100 +1,48 @@
-![logo-github](https://github.com/ryohey/signal/assets/5355966/46834ee4-30d8-4b66-a47c-6e081cc2c09f)
+# MIDI to G-code
 
-[![Join the chat at https://discord.gg/XQxzNdDJse](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Finvites%2FXQxzNdDJse%3Fwith_counts%3Dtrue&query=%24.approximate_presence_count&suffix=%20online&style=flat&logo=discord&logoColor=white&label=discord&labelColor=%235865F2&color=%23424549)](https://discord.gg/XQxzNdDJse)
-![Node.js CI](https://github.com/ryohey/signal/workflows/Node.js%20CI/badge.svg)
+简体中文 · [English](README.en.md)
 
-[signal](https://signalmidi.app) is a user-friendly music sequencer application developed using web technologies, designed for seamless, cross-platform use, released under the MIT license.
+让 3D 打印机演奏 MIDI 乐谱。这个项目基于开源 MIDI 编辑器 [Signal](https://github.com/ryohey/signal) 二次开发，保留了钢琴卷帘、音轨编辑和试听功能，并增加了音乐 G-code 与 3MF 导出。
 
-<img width="1024" alt="image" src="https://github.com/user-attachments/assets/0c64ff3d-b095-4359-ab77-9355e04a8bee" />
+转换器把音符的音高、时长和声部分配写成拓竹打印机可执行的 `M1006` 指令。支持该指令的打印机会驱动步进电机振动，发出不同音高的声音。多个电机分别演奏旋律、伴奏和低音，就能合奏一首曲子。
 
-## Architecture
+[了解打印机如何演奏音乐](docs/how-it-works.zh-CN.md) · [项目架构](ARCHITECTURE.md)
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for repository architecture and design policies.
+## 从 MIDI 到打印机
 
-## Launch
+1. 在网页编辑器中打开 `.mid` 或 `.midi` 文件，试听并调整音符。
+2. 在音轨卡片的下拉菜单中分配声部。第一次尝试时，可以只把主旋律分配给 **Melody (X)**，再逐步加入 **Chord (Y)** 和 **Bass (Z)**。
+3. 打开 **文件 → 导出**，选择下表中的一种格式。也可以在文件菜单中直接点击 **Save as G-code** 或下方的 **Save as 3MF**。至少要有一个已分配的声部包含可发声的音符。
+4. 确认打印机型号和固件支持这些指令后，按设备支持的方式传入文件并启动播放。
 
-https://signalmidi.app/edit
+| 格式 | 导出内容 |
+| --- | --- |
+| G-code | 纯文本 `.gcode` 文件，可直接查看每条演奏指令。 |
+| 3MF | 将同一份 G-code、校验文件和预览图打包为 `.gcode.3mf`。点击选择或拖入一张 PNG、JPEG 或 WebP 图片作为封面。拖动图片调整构图，通过滚轮、双指或滑块缩放，正方形框内的内容就是最终封面。 |
 
-## Goals
+每个电机同时只能演奏一个音，三个声部最多同时发出三个音。想保留和弦中的多个音，可以先在编辑器里把它们拆到不同音轨，再分别分配给不同电机。
 
-- **Cross-Platform Compatibility:** Ensure accessibility across various devices and operating systems.
-- **Simple User Interface:** Focus on an intuitive, non-complicated user interface for ease of use.
-- **MIDI Compatibility:** Support for MIDI format to facilitate a wide range of music production needs.
+## 3MF 实机验证
 
-## Concepts
+**已通过实机验证。** 拓竹打印机可以识别导出的 `.gcode.3mf` 文件，并在打印确认界面显示自定义的正方形封面。
 
-signal is conceptualized not as a replacement for a Digital Audio Workstation (DAW), but as a complementary tool. It excels during the initial stages of music composition and sketching, allowing artists to quickly and efficiently lay down their musical ideas. To keep the focus on composition without distractions, signal comes with intentional limitations:
+<img src="docs/printer-3mf-preview.jpg" alt="拓竹打印机屏幕显示导出的 .gcode.3mf 文件名与自定义封面" width="280">
 
-- **Basic Sound Quality:** Prioritizes simplicity over high-quality sound production.
-- **No Effects (Fx):** Excludes sound effects to streamline the music creation process.
-- **Lightweight Design:** Optimized for minimal resource usage, ensuring a fast and responsive user experience.
+音乐编码参考拓竹 A1 mini，3MF 封装采用拓竹 A1 的单盘切片文件结构。文件内没有可重新切片的实体模型。其他机型或固件版本的兼容性可能不同。
 
-By setting these constraints, signal aims to offer a streamlined and distraction-free environment, ideal for artists focusing on the core aspects of musical composition and idea development.
+## 本地运行
 
-## Setup Instructions
+使用 Node.js 24，在本仓库根目录执行以下命令。首次启动前先构建工作区依赖。
 
-### Cloning the Repository
+```sh
+corepack enable
+pnpm install
+pnpm build
+pnpm dev
+```
 
-1. Open your terminal.
-2. Clone the repository by running:
-   ```sh
-   git clone https://github.com/ryohey/signal.git
-   ```
-3. Navigate into the project directory:
-   ```sh
-   cd signal
-   ```
+打开终端显示的网页地址，默认是 [http://localhost:3000](http://localhost:3000)。
 
-### Installing Dependencies
+## 致谢与许可
 
-1. In the project root directory, run the following command to install the required dependencies:
-   ```sh
-   corepack enable
-   pnpm install
-   ```
-
-### Running the Application
-
-> [!NOTE]
-> The first time you run it, you will get a build error, so please run `pnpm build` once before running `pnpm dev`.
-
-1. To start the application, run:
-   ```sh
-   pnpm dev
-   ```
-2. The application should now be running on [http://localhost:3000](http://localhost:3000).
-
-### Running via Docker
-
-> [!NOTE]
-> with docker, `pnpm install` and `pnpm build` will not be necessary, and you will only need to install **docker**, then **clone the repository**, then run the command specified below.
-
-1. to run via docker, run:
-   ```sh
-   docker compose up
-   # or
-   docker compose up -d
-   ```
-2. The application should now be accessible on [http://localhost:3000](http://localhost:3000).
-
-## Contribution
-
-As the creator of signal, I, [@ryohey](https://github.com/ryohey), welcome any form of contribution to this music sequencer application. Your support, whether it's through code improvements, bug fixes, or feedback, is invaluable in enhancing and evolving signal.
-
-### Reporting Bugs
-
-- Encountered a bug? Please use [GitHub Issues](https://github.com/ryohey/signal/issues) to report it. Your reports are crucial in identifying and resolving problems, ensuring a smoother experience for everyone.
-
-### Join Our Discord Community
-
-- I've set up a [Discord community](https://discord.gg/XQxzNdDJse) for signal users. It's a space for mutual support, sharing tips, and discussing music production. Your participation would be a wonderful addition to our growing community.
-
-### Support Through GitHub Sponsors
-
-- signal is a personal project that I've been passionately developing. If you like what you see and wish to support my efforts, you can do so through [GitHub Sponsors](https://github.com/sponsors/ryohey). Even the smallest contribution can make a significant difference and is deeply appreciated.
-
-Your engagement, big or small, contributes greatly to the development of signal. Thank you for being a part of this journey, and I'm eager to see the impact of your contributions on this application.
-
-## License
-
-MIT. See [LICENSE](/LICENSE)
+感谢 [ryohey](https://github.com/ryohey) 和 Signal 社区提供开源 MIDI 编辑器。本项目沿用 [MIT 许可证](LICENSE)。

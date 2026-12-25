@@ -20,6 +20,9 @@ export const FileMenuButton: FC = () => {
   const theme = useTheme()
   const [isOpen, setOpen] = useState(false)
 
+  const open3mf = () => setFile(buildGcode())
+  const SongMenu = hasFSAccess ? FileMenu : LegacyFileMenu
+
   const onClickExportWav = useCallback(() => {
     exportSong("WAV")
   }, [exportSong])
@@ -30,7 +33,6 @@ export const FileMenuButton: FC = () => {
 
   return (
     <>
-      {" "}
       <Menu
         open={isOpen}
         onOpenChange={setOpen}
@@ -45,7 +47,7 @@ export const FileMenuButton: FC = () => {
           </Tab>
         }
       >
-        {hasFSAccess ? <FileMenu /> : <LegacyFileMenu />}
+        <SongMenu onExport3mf={open3mf} />
 
         <MenuDivider />
 
@@ -62,7 +64,7 @@ export const FileMenuButton: FC = () => {
           <MenuItem onClick={onClickExportWav}>WAV</MenuItem>
           <MenuItem onClick={onClickExportMp3}>MP3</MenuItem>
           <MenuItem onClick={exportGcode}>G-code</MenuItem>
-          <MenuItem onClick={() => setFile(buildGcode())}>3MF…</MenuItem>
+          <MenuItem onClick={open3mf}>3MF…</MenuItem>
         </SubMenu>
       </Menu>
       {file && <Export3mf file={file} close={() => setFile(null)} />}

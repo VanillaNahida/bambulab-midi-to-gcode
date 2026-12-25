@@ -25,7 +25,9 @@ export const FileInput: FC<
   </>
 )
 
-export const LegacyFileMenu: FC = () => {
+export const LegacyFileMenu: FC<{ onExport3mf: () => void }> = ({
+  onExport3mf,
+}) => {
   const { createNewSong, openSongLegacy, downloadSong } = useSongFile()
   const { exportGcode } = useExportGcode()
 
@@ -50,6 +52,7 @@ export const LegacyFileMenu: FC = () => {
       <MenuDivider />
 
       <MenuItem onClick={exportGcode}>Save as G-code</MenuItem>
+      <MenuItem onClick={onExport3mf}>Save as 3MF</MenuItem>
     </>
   )
 }

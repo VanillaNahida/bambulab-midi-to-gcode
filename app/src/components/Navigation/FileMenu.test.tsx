@@ -27,11 +27,20 @@ vi.mock("../../localize/envString", () => ({
 
 import { FileMenu } from "./FileMenu"
 
-describe("FileMenu", () => {
-  it("exposes the gcode export", () => {
-    render(<FileMenu />)
-    const item = screen.getByText("Save as G-code")
-    fireEvent.click(item)
+import { LegacyFileMenu } from "./LegacyFileMenu"
+
+describe.each([FileMenu, LegacyFileMenu])("%s", (SongMenu) => {
+  it("offers 3MF directly below G-code and routes each action separately", () => {
+    const open3mf = vi.fn()
+    exportGcode.mockClear()
+    render(<SongMenu onExport3mf={open3mf} />)
+    const gcode = screen.getByText("Save as G-code")
+    const threeMf = screen.getByText("Save as 3MF")
+    expect(gcode.nextElementSibling).toBe(threeMf)
+    fireEvent.click(threeMf)
+    expect(open3mf).toHaveBeenCalledTimes(1)
+    expect(exportGcode).not.toHaveBeenCalled()
+    fireEvent.click(gcode)
     expect(exportGcode).toHaveBeenCalledTimes(1)
   })
 })
