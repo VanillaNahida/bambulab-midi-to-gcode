@@ -53,6 +53,6 @@ M1006 A37 B50 L53
 2. **打包文件**。[打包器](../app/src/features/gcode-export/lib/pack3mf.ts) 将预览图写入 `Metadata/plate_1.png`，缩略图写入 `Metadata/plate_1_small.png`，并在打印盘配置里记录预览图路径。演奏指令单独保存在 `Metadata/plate_1.gcode` 中。
 3. **显示封面**。选择任务时，兼容的打印机读取包内的预览图，在确认界面显示封面。换封面不影响演奏，单独导出的 G-code 也不包含图片。
 <div align=center>
-  <img src="docs/printer-theme-208.jpg" alt="Theme 208 · 打印确认界面上的自定义封面" width="32%">
-  <img src="docs/printer-constant-moderato.jpg" alt="Constant Moderato · 打印确认界面上的自定义封面" width="32%">
+  <img src="./printer-theme-208.jpg" alt="Theme 208 · 打印确认界面上的自定义封面" width="32%">
+  <img src="./printer-constant-moderato.jpg" alt="Constant Moderato · 打印确认界面上的自定义封面" width="32%">
 <div>

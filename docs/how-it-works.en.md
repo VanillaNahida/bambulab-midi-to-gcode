@@ -54,6 +54,6 @@ The printer normally shows a build plate preview when you select a job. The edit
 3. **Display the cover.** When you select the job, a compatible printer reads the preview from the 3MF package and shows it on the confirmation screen. Changing the cover leaves playback unchanged. Plain G-code contains no image.
 
 <div align=center>
-  <img src="docs/printer-theme-208.jpg" alt="Theme 208 · Custom cover on the print confirmation screen" width="32%">
-  <img src="docs/printer-constant-moderato.jpg" alt="Constant Moderato · Custom cover on the print confirmation screen" width="32%">
+  <img src="./printer-theme-208.jpg" alt="Theme 208 · Custom cover on the print confirmation screen" width="32%">
+  <img src="./printer-constant-moderato.jpg" alt="Constant Moderato · Custom cover on the print confirmation screen" width="32%">
 <div>
