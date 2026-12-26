@@ -1,5 +1,6 @@
 import styled from "@emotion/styled"
 import { Tooltip } from "@signal-app/ui"
+import Github from "mdi-react/GithubIcon"
 import Help from "mdi-react/HelpCircleIcon"
 import Lightbulb from "mdi-react/LightbulbOutlineIcon"
 import Settings from "mdi-react/SettingsIcon"
@@ -75,6 +76,11 @@ export const Tab = styled.div`
     text-decoration: none;
   }
 }
+`
+
+const RepositoryLink = styled(Tab.withComponent("a"))`
+  text-decoration: none;
+  white-space: nowrap;
 `
 
 const GuideButton = Tab.withComponent("button")
@@ -215,6 +221,17 @@ const _Navigation: FC = () => {
               <Localized name="settings" />
             </TabTitle>
           </Tab>
+
+          <RepositoryLink
+            href="https://github.com/VanillaNahida/bambulab-midi-to-gcode"
+            target="_blank"
+            rel="noopener noreferrer"
+            title={t.projectRepository}
+            aria-label={t.projectRepository}
+          >
+            <Github style={IconStyle} />
+            <TabTitle>{t.projectRepository}</TabTitle>
+          </RepositoryLink>
 
           <GuideButton
             type="button"

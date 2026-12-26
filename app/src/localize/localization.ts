@@ -190,6 +190,7 @@ export default {
     eventCue: "Cue point",
     eventSequence: "Sequence number",
     eventUnknown: "Unknown event",
+    projectRepository: "View project repository",
     printerGuide: "How it works",
     printerMusic: "How does the printer play music?",
     printerMusicInfo:
@@ -663,6 +664,7 @@ export default {
     eventCue: "Repère",
     eventSequence: "Numéro de séquence",
     eventUnknown: "Évènement inconnu",
+    projectRepository: "Voir le dépôt du projet",
     printerGuide: "Fonctionnement",
     printerMusic: "Comment jouer de la musique ?",
     printerMusicInfo:
@@ -1134,6 +1136,7 @@ export default {
     eventCue: "キューポイント",
     eventSequence: "シーケンス番号",
     eventUnknown: "不明なイベント",
+    projectRepository: "プロジェクトのリポジトリを見る",
     printerGuide: "仕組み",
     printerMusic: "音楽が鳴る仕組み",
     printerMusicInfo:
@@ -1599,6 +1602,7 @@ export default {
     eventCue: "提示点",
     eventSequence: "序列号",
     eventUnknown: "未知事件",
+    projectRepository: "查看项目仓库",
     printerGuide: "工作原理",
     printerMusic: "打印机怎么演奏音乐？",
     printerMusicInfo:
@@ -2062,6 +2066,7 @@ export default {
     eventCue: "提示點",
     eventSequence: "序號",
     eventUnknown: "未知事件",
+    projectRepository: "查看專案儲存庫",
     printerGuide: "運作原理",
     printerMusic: "印表機怎麼演奏音樂？",
     printerMusicInfo:
@@ -2529,6 +2534,7 @@ export default {
     eventCue: "Značka nástupu",
     eventSequence: "Číslo sekvencie",
     eventUnknown: "Neznáma udalosť",
+    projectRepository: "Zobraziť repozitár projektu",
     printerGuide: "Ako to funguje",
     printerMusic: "Ako tlačiareň hrá hudbu?",
     printerMusicInfo:
