@@ -53,4 +53,7 @@ The printer normally shows a build plate preview when you select a job. The edit
 2. **Package the files.** The [packager](../app/src/features/gcode-export/lib/pack3mf.ts) stores the images as `Metadata/plate_1.png` and `Metadata/plate_1_small.png` and records the preview path in the plate settings. The music commands go into a separate file, `Metadata/plate_1.gcode`.
 3. **Display the cover.** When you select the job, a compatible printer reads the preview from the 3MF package and shows it on the confirmation screen. Changing the cover leaves playback unchanged. Plain G-code contains no image.
 
-![Custom cover on the printer confirmation screen](printer-3mf-preview.jpg)
+<div align=center>
+  <img src="docs/printer-theme-208.jpg" alt="Theme 208 · Custom cover on the print confirmation screen" width="32%">
+  <img src="docs/printer-constant-moderato.jpg" alt="Constant Moderato · Custom cover on the print confirmation screen" width="32%">
+<div>

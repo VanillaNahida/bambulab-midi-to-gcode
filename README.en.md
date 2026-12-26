@@ -30,7 +30,10 @@ Each motor plays one note at a time, for a maximum of three simultaneous notes. 
 
 **Verified on a physical Bambu Lab printer.** The printer recognized the exported `.gcode.3mf` file and displayed the custom square cover on its print confirmation screen.
 
-<img src="docs/printer-3mf-preview.jpg" alt="Bambu Lab printer showing the exported .gcode.3mf filename and custom cover" width="280">
+<div align=center>
+  <img src="docs/printer-theme-208.jpg" alt="Theme 208 · Custom cover on the print confirmation screen" width="32%">
+  <img src="docs/printer-constant-moderato.jpg" alt="Constant Moderato · Custom cover on the print confirmation screen" width="32%">
+<div>
 
 The music encoder follows the Bambu Lab A1 mini format. The 3MF package uses the single-plate layout of a sliced Bambu Lab A1 file and contains no solid model to reslice. Compatibility may vary across models and firmware versions.
 

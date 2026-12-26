@@ -29,9 +29,10 @@
 ## 3MF 实机验证
 
 **已通过实机验证。** 拓竹打印机可以识别导出的 `.gcode.3mf` 文件，并在打印确认界面显示自定义的正方形封面。
-
-<img src="docs/printer-3mf-preview.jpg" alt="拓竹打印机屏幕显示导出的 .gcode.3mf 文件名与自定义封面" width="280">
-
+<div align=center>
+  <img src="docs/printer-theme-208.jpg" alt="Theme 208 · 打印确认界面上的自定义封面" width="32%">
+  <img src="docs/printer-constant-moderato.jpg" alt="Constant Moderato · 打印确认界面上的自定义封面" width="32%">
+<div>
 音乐编码参考拓竹 A1 mini，3MF 封装采用拓竹 A1 的单盘切片文件结构。文件内没有可重新切片的实体模型。其他机型或固件版本的兼容性可能不同。
 
 ## 本地运行
