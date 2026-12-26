@@ -9,7 +9,7 @@ import { usePrompt, useToast } from "dialog-hooks"
 import type { ChangeEvent, FC } from "react"
 import { FileInput } from "../../../components/Navigation/LegacyFileMenu"
 import { isRunningInElectron } from "../../../helpers/platform"
-import { Localized } from "../../../localize/useLocalization"
+import { Localized, useLocalization } from "../../../localize/useLocalization"
 import { useSoundFont } from "../hooks/useSoundFont"
 import { SoundFontList } from "./SoundFontList"
 import { SoundFontScanPathList } from "./SoundFontScanPathList"
@@ -29,6 +29,7 @@ const SectionTitle = styled.div`
 const stripExtension = (fileName: string) => fileName.replace(/\.[^/.]+$/, "")
 
 export const SoundFontSettingsView: FC = () => {
+  const t = useLocalization()
   const { addSoundFont, load } = useSoundFont()
   const prompt = usePrompt()
   const toast = useToast()
@@ -48,9 +49,10 @@ export const SoundFontSettingsView: FC = () => {
 
     try {
       const name = await prompt.show({
-        title: "Name this SoundFont",
+        title: t.fontName,
+        cancelText: t.cancel,
         initialText: stripExtension(file.name),
-        okText: "Add",
+        okText: t.add,
       })
       if (name === null) {
         return
@@ -63,10 +65,13 @@ export const SoundFontSettingsView: FC = () => {
         { type: "local", data: arrayBuffer },
         { name: displayName },
       )
-      await load(id)
-      toast.success(`SoundFont "${displayName}" is ready`)
+      if (!(await load(id))) {
+        return
+      }
+      toast.success(t.fontReady.replace("{name}", () => displayName))
     } catch (err) {
-      toast.error((err as Error).message)
+      console.error(err)
+      toast.error(t.fontError)
     } finally {
       // Allow choosing the same file again
       input.value = ""

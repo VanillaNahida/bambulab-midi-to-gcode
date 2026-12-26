@@ -9,10 +9,11 @@ import {
 } from "@signal-app/ui"
 import type { FC } from "react"
 import { useRootView } from "../../hooks/useRootView"
-import { Localized } from "../../localize/useLocalization"
+import { Localized, useLocalization } from "../../localize/useLocalization"
 import { userRepository } from "../../services/repositories"
 
 export const DeleteAccountDialog: FC = () => {
+  const t = useLocalization()
   const { openDeleteAccountDialog, setOpenDeleteAccountDialog } = useRootView()
 
   const onClickCancel = () => {
@@ -24,7 +25,8 @@ export const DeleteAccountDialog: FC = () => {
       await userRepository.delete()
       setOpenDeleteAccountDialog(false)
     } catch (e) {
-      alert(`Failed to delete account: ${e}`)
+      console.error(e)
+      alert(t.operationError)
     }
   }
 

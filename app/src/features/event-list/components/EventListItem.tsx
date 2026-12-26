@@ -1,6 +1,8 @@
 import type { EventListItem as EventListItemData } from "@signal-app/event-list-editor"
 import isEqual from "lodash/isEqual"
 import React, { type FC, useCallback } from "react"
+import { eventLabel } from "../../../localize/controllerLabel"
+import { useLocalization } from "../../../localize/useLocalization"
 import { useEventListEditor } from "../hooks/useEventListEditor"
 import { Cell, Row } from "./EventList"
 import { EventListInput } from "./EventListInput"
@@ -21,6 +23,7 @@ const equalEventListItemProps = (
 
 export const EventListItem: FC<EventListItemProps> = React.memo(
   ({ item, style, onClick }) => {
+    const t = useLocalization()
     const editor = useEventListEditor()
     const { controller } = item
 
@@ -102,7 +105,7 @@ export const EventListItem: FC<EventListItemProps> = React.memo(
             overflow: "hidden",
           }}
         >
-          {controller.name}
+          {eventLabel(controller.name, t, controller.controllerType)}
         </Cell>
         <Cell>
           {controller.gate !== undefined && (

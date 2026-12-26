@@ -176,10 +176,12 @@ export const ControlSettingDialog = () => {
           </Pane>
           <CenterPane>
             <InsertButton onClick={onClickAdd}>
-              <ChevronDoubleLeftIcon style={{ width: "1.25rem" }} /> Add
+              <ChevronDoubleLeftIcon style={{ width: "1.25rem" }} />{" "}
+              <Localized name="add" />
             </InsertButton>
             <InsertButton onClick={onClickRemove}>
-              Remove <ChevronDoubleRightIcon style={{ width: "1.25rem" }} />
+              <Localized name="remove" />{" "}
+              <ChevronDoubleRightIcon style={{ width: "1.25rem" }} />
             </InsertButton>
           </CenterPane>
           <Pane>

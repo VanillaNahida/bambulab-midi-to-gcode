@@ -13,9 +13,11 @@ import { fetchArrayBuffer } from "../../../helpers/fetchArrayBuffer"
 import { basename } from "../../../helpers/path"
 import { isRunningInElectron } from "../../../helpers/platform"
 import { useStores } from "../../../hooks/useStores"
+import { useLocalization } from "../../../localize/useLocalization"
 import { soundFontRepository } from "../../../services/soundFontRepository"
 
 export function useSoundFont() {
+  const t = useLocalization()
   const { synth } = useStores()
 
   /**
@@ -47,12 +49,14 @@ export function useSoundFont() {
     async (id: number) => {
       try {
         await loadById(id)
+        return true
       } catch (e) {
         console.error(e)
-        alert(`Failed to load SoundFont: ${(e as Error).message}`)
+        alert(t.fontError)
+        return false
       }
     },
-    [loadById],
+    [loadById, t.fontError],
   )
 
   const updateFileList = useAtomCallback(

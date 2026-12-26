@@ -1,6 +1,8 @@
-# How does a printer play music?
+# How music playback and cover images work
 
 [Back to README](../README.en.md) · [简体中文](how-it-works.zh-CN.md)
+
+## How does the printer play music?
 
 A stepper motor vibrates as it runs. Those vibrations travel through the printer frame and into the surrounding air. Change the vibration frequency and the pitch changes too. Compatible Bambu Lab firmware can drive the motors at specified pitches for specified lengths of time. The converter translates a MIDI score into instructions, and the firmware controls the motors.
 
@@ -43,8 +45,12 @@ Each interval gets one command. An unassigned Y motor contributes no fields. Not
 
 **Why do some chord notes disappear?** Each motor can play only one pitch at a time. By default, a new note replaces the current note on that motor. When several notes start together, the last one processed wins. To hear two pitches together, assign them to separate motors.
 
-## What else goes into the file?
+## How does the cover reach the printer screen?
 
-The [encoder](../app/src/features/gcode-export/lib/m1006.ts) starts the file with `M17`, `M400 S1`, `M1006 S1`, and master volume settings. Playback commands alternate with periodic `M73` progress updates. The file ends with `M1006 W` and `M18`. See the [timeline converter](../app/src/features/gcode-export/lib/songToGcode.ts) for the splitting and note selection logic.
+The printer normally shows a build plate preview when you select a job. The editor uses that preview for your cover.
 
-For 3MF export, the [packager](../app/src/features/gcode-export/lib/pack3mf.ts) writes the same commands to `Metadata/plate_1.gcode`, computes its MD5 checksum, and adds single-plate settings, a 512×512 preview, and a 128×128 thumbnail. Changing the cover image leaves playback unchanged.
+1. **Crop the image.** The editor turns the square area you selected into a 512×512 PNG preview and a 128×128 thumbnail.
+2. **Package the files.** The [packager](../app/src/features/gcode-export/lib/pack3mf.ts) stores the images as `Metadata/plate_1.png` and `Metadata/plate_1_small.png` and records the preview path in the plate settings. The music commands go into a separate file, `Metadata/plate_1.gcode`.
+3. **Display the cover.** When you select the job, a compatible printer reads the preview from the 3MF package and shows it on the confirmation screen. Changing the cover leaves playback unchanged. Plain G-code contains no image.
+
+![Custom cover on the printer confirmation screen](printer-3mf-preview.jpg)

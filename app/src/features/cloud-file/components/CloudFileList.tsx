@@ -91,7 +91,6 @@ export const CloudFileList = () => {
   const theme = useTheme()
   const localized = useLocalization()
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: ignore
   useEffect(() => {
     loadFiles()
   }, [])
@@ -102,7 +101,8 @@ export const CloudFileList = () => {
       setSong(midiSong)
       setOpenCloudFileDialog(false)
     } catch (e) {
-      toast.error((e as Error).message)
+      console.error(e)
+      toast.error(localized.operationError)
     }
   }
 

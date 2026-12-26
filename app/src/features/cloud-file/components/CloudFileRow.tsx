@@ -5,7 +5,11 @@ import { IconButton, Menu, MenuItem } from "@signal-app/ui"
 import { useToast } from "dialog-hooks"
 import DotsHorizontalIcon from "mdi-react/DotsHorizontalIcon"
 import type { FC } from "react"
-import { Localized, useLocalization } from "../../../localize/useLocalization"
+import {
+  Localized,
+  useCurrentLanguage,
+  useLocalization,
+} from "../../../localize/useLocalization"
 import { useCloudFile } from "../hooks/useCloudFile"
 
 const Container = styled.div`
@@ -71,7 +75,7 @@ export const CloudFileRow: FC<CloudFileRowProps> = ({
     }
   })()
   const songName = song.name.length > 0 ? song.name : localized["untitled-song"]
-  const dateStr = date.toLocaleDateString() + " " + date.toLocaleTimeString()
+  const dateStr = date.toLocaleString(useCurrentLanguage())
   return (
     <Container onClick={onClick}>
       <NameCell>

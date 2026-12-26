@@ -42,8 +42,12 @@ export const FileMenu: FC<{ onExport3mf: () => void }> = ({ onExport3mf }) => {
 
       <MenuDivider />
 
-      <MenuItem onClick={exportGcode}>Save as G-code</MenuItem>
-      <MenuItem onClick={onExport3mf}>Save as 3MF</MenuItem>
+      <MenuItem onClick={exportGcode}>
+        <Localized name="save-as" /> G-code
+      </MenuItem>
+      <MenuItem onClick={onExport3mf}>
+        <Localized name="save-as" /> 3MF
+      </MenuItem>
     </>
   )
 }

@@ -10,7 +10,7 @@ import {
 } from "@signal-app/ui"
 import BluetoothIcon from "mdi-react/BluetoothIcon"
 import { type FC, useCallback, useMemo } from "react"
-import { Localized } from "../../../localize/useLocalization"
+import { Localized, useLocalization } from "../../../localize/useLocalization"
 import { useBLEMIDIDevice } from "../hooks/useBLEMIDIDevice"
 import { type Device, useMIDIDevice } from "../hooks/useMIDIDevice"
 
@@ -20,6 +20,7 @@ interface ListItem {
 }
 
 const DeviceRow: FC<ListItem> = ({ device, onCheck }) => {
+  const t = useLocalization()
   return (
     <Label
       style={{
@@ -35,7 +36,7 @@ const DeviceRow: FC<ListItem> = ({ device, onCheck }) => {
         label={
           <>
             {device.name}
-            {!device.isConnected && " (disconnected)"}
+            {!device.isConnected && ` (${t.disconnected})`}
           </>
         }
       />
@@ -88,6 +89,7 @@ const Divider = styled.div`
 `
 
 export const MIDIDeviceView: FC = () => {
+  const t = useLocalization()
   const {
     inputDevices: midiInputDevices,
     outputDevices,
@@ -134,9 +136,7 @@ export const MIDIDeviceView: FC = () => {
       </DialogSectionTitle>
       <DialogContent>
         {isLoading && <CircularProgress />}
-        {requestError && (
-          <Alert severity="warning">{requestError.message}</Alert>
-        )}
+        {requestError && <Alert severity="warning">{t.midiError}</Alert>}
         {!isLoading && (
           <>
             <SectionTitle>
@@ -144,7 +144,7 @@ export const MIDIDeviceView: FC = () => {
               {isBluetoothSupported && (
                 <IconButton
                   onClick={requestBluetoothMIDIDevice}
-                  title="Connect Bluetooth MIDI Device"
+                  title={t.connectBluetooth}
                 >
                   <BluetoothIcon />
                 </IconButton>

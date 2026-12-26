@@ -28,7 +28,8 @@ export const useSongFile = () => {
           await openFile()
         }
       } catch (e) {
-        toast.error((e as Error).message)
+        console.error(e)
+        toast.error(localized.fileOpenError)
       }
     }, [isSaved, localized, openFile, toast]),
     openSongLegacy: useCallback(
@@ -38,19 +39,20 @@ export const useSongFile = () => {
             await openSong(e.currentTarget)
           }
         } catch (e) {
-          toast.error((e as Error).message)
+          console.error(e)
+          toast.error(localized.fileOpenError)
         }
       },
       [isSaved, localized, openSong, toast],
     ),
     saveSong: useCallback(async () => {
-      await saveFile(getSong())
+      await saveFile(getSong(), localized)
       onUserExplicitAction()
-    }, [getSong, onUserExplicitAction]),
+    }, [getSong, onUserExplicitAction, localized]),
     saveAsSong: useCallback(async () => {
-      await saveFileAs(getSong())
+      await saveFileAs(getSong(), localized)
       onUserExplicitAction()
-    }, [getSong, onUserExplicitAction]),
+    }, [getSong, onUserExplicitAction, localized]),
     downloadSong: useCallback(async () => {
       saveSong()
     }, [saveSong]),

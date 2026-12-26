@@ -54,7 +54,7 @@ const useExportSong = () => {
       await dialog.show({
         title: localized["export"],
         message: localized["export-error-too-short"],
-        actions: [{ title: "OK", key: "ok" }],
+        actions: [{ title: localized.ok, key: "ok" }],
       })
       return
     }

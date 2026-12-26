@@ -35,7 +35,8 @@ export const OnInit: FC = () => {
       await initSoundFont()
     } catch (e) {
       setIsErrorDialogOpen(true)
-      setErrorMessage((e as Error).message)
+      console.error(e)
+      setErrorMessage(localized.initFailure)
     }
     // Web MIDI can wait for a permission prompt. A browser that never answers
     // it must not keep "Initializing..." on screen.
@@ -59,7 +60,8 @@ export const OnInit: FC = () => {
         setSong(song)
       } catch (e) {
         setIsErrorDialogOpen(true)
-        setErrorMessage((e as Error).message)
+        console.error(e)
+        setErrorMessage(localized.fileOpenError)
       } finally {
         closeProgress()
       }
@@ -80,7 +82,8 @@ export const OnInit: FC = () => {
       }
     } catch (e) {
       setIsErrorDialogOpen(true)
-      setErrorMessage((e as Error).message)
+      console.error(e)
+      setErrorMessage(localized.fileOpenError)
     } finally {
       closeProgress()
     }
@@ -112,7 +115,6 @@ export const OnInit: FC = () => {
     }
   }
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: ignore
   useEffect(() => {
     // StrictMode runs effects twice in development
     if (didInit.current) {

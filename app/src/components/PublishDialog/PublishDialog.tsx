@@ -36,7 +36,6 @@ export const PublishDialog: FC = () => {
   const theme = useTheme()
   const localized = useLocalization()
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: ignore
   useEffect(() => {
     ;(async () => {
       if (open) {
@@ -65,7 +64,8 @@ export const PublishDialog: FC = () => {
       setPublishState("published")
       toast.success(localized["song-published"])
     } catch (e) {
-      toast.error((e as Error).message)
+      console.error(e)
+      toast.error(localized.operationError)
     } finally {
       setIsLoading(false)
     }
@@ -78,7 +78,8 @@ export const PublishDialog: FC = () => {
       setPublishState("publishable")
       toast.success(localized["song-unpublished"])
     } catch (e) {
-      toast.error((e as Error).message)
+      console.error(e)
+      toast.error(localized.operationError)
     } finally {
       setIsLoading(false)
     }

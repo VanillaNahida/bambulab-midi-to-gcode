@@ -15,6 +15,7 @@ import Cropper, { type Area } from "react-easy-crop"
 import { downloadBlob } from "../../helpers/Downloader"
 import { useLocalization } from "../../localize/useLocalization"
 import type { GcodeFile } from "./hooks/useExportGcode"
+import { usePrinterNotice } from "./hooks/usePrinterNotice"
 import { pack3mf } from "./lib/pack3mf"
 
 const Header = styled.div`
@@ -120,6 +121,7 @@ export function Export3mf({
   file: GcodeFile
   close: () => void
 }) {
+  const confirmExport = usePrinterNotice()
   const t = useLocalization()
   const input = useRef<HTMLInputElement>(null)
   const [url, setUrl] = useState("")
@@ -157,7 +159,7 @@ export function Export3mf({
     setUrl(URL.createObjectURL(selected))
   }
   async function save() {
-    if (!area || busy) {
+    if (!area || busy || !(await confirmExport())) {
       return
     }
     setBusy(true)

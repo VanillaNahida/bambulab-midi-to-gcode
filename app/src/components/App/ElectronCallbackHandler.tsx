@@ -48,7 +48,8 @@ export const ElectronCallbackHandler: FC = () => {
       await window.electronAPI.saveFile(path, data)
       window.electronAPI.addRecentDocument(path)
     } catch (e) {
-      alert((e as Error).message)
+      console.error(e)
+      alert(localized.fileSaveError)
     }
   }
 
@@ -77,7 +78,8 @@ export const ElectronCallbackHandler: FC = () => {
               window.electronAPI.addRecentDocument(path)
             }
           } catch (e) {
-            alert((e as Error).message)
+            console.error(e)
+            alert(localized.fileOpenError)
           }
         }
       }}
@@ -90,7 +92,8 @@ export const ElectronCallbackHandler: FC = () => {
             window.electronAPI.addRecentDocument(filePath)
           }
         } catch (e) {
-          alert((e as Error).message)
+          console.error(e)
+          alert(localized.fileOpenError)
         }
       }}
       onSaveFile={async () => {
@@ -106,7 +109,8 @@ export const ElectronCallbackHandler: FC = () => {
               await saveFileAs()
             }
           } catch (e) {
-            alert((e as Error).message)
+            console.error(e)
+            alert(localized.fileSaveError)
           }
         }
       }}
@@ -141,10 +145,11 @@ export const ElectronCallbackHandler: FC = () => {
             file.text,
           )
           if (savedPath !== null) {
-            toast.success(`G-code saved to ${savedPath}`)
+            toast.success(`${localized.gcodeExported} · ${savedPath}`)
           }
         } catch (e) {
-          toast.error((e as Error).message)
+          console.error(e)
+          toast.error(localized.fileSaveError)
         }
       }}
       onUndo={undo}
@@ -173,7 +178,7 @@ export const ElectronCallbackHandler: FC = () => {
         try {
           await signInWithCredential(auth, credential)
         } catch {
-          toast.error("Failed to sign in")
+          toast.error(localized.signInError)
         }
       }}
     />

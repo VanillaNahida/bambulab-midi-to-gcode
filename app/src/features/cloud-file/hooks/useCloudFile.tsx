@@ -39,6 +39,8 @@ export const useCloudFile = () => {
     if (cloudSongId !== null) {
       if (name.length === 0) {
         const text = await prompt.show({
+          okText: localized.ok,
+          cancelText: localized.cancel,
           title: localized["save-as"],
         })
         if (text !== null && text.length > 0) {
@@ -50,13 +52,16 @@ export const useCloudFile = () => {
         await updateSong(getSong())
         toast.success(localized["song-saved"])
       } catch (e) {
-        alert((e as Error).message)
+        console.error(e)
+        alert(localized.fileSaveError)
       } finally {
         closeProgress()
       }
     } else {
       if (name.length === 0) {
         const text = await prompt.show({
+          okText: localized.ok,
+          cancelText: localized.cancel,
           title: localized["save-as"],
         })
         if (text !== null && text.length > 0) {
@@ -68,7 +73,8 @@ export const useCloudFile = () => {
         await createSong(getSong())
         toast.success(localized["song-created"])
       } catch (e) {
-        alert((e as Error).message)
+        console.error(e)
+        alert(localized.fileSaveError)
       } finally {
         closeProgress()
       }
@@ -129,7 +135,8 @@ export const useCloudFile = () => {
         const newSong = emptySong()
         setSong(newSong)
       } catch (e) {
-        toast.error((e as Error).message)
+        console.error(e)
+        toast.error(localized.operationError)
       }
     },
     async openSong() {
@@ -139,7 +146,8 @@ export const useCloudFile = () => {
         }
         setOpenCloudFileDialog(true)
       } catch (e) {
-        toast.error((e as Error).message)
+        console.error(e)
+        toast.error(localized.operationError)
       }
     },
     async saveSong() {
@@ -148,6 +156,8 @@ export const useCloudFile = () => {
     async saveAsSong() {
       try {
         const text = await prompt.show({
+          okText: localized.ok,
+          cancelText: localized.cancel,
           title: localized["save-as"],
           initialText: name,
         })
@@ -159,12 +169,15 @@ export const useCloudFile = () => {
         await createSong(getSong())
         toast.success(localized["song-saved"])
       } catch (e) {
-        toast.error((e as Error).message)
+        console.error(e)
+        toast.error(localized.operationError)
       }
     },
     async renameSong() {
       try {
         const text = await prompt.show({
+          okText: localized.ok,
+          cancelText: localized.cancel,
           title: localized["rename"],
         })
         if (text !== null && text.length > 0) {
@@ -179,7 +192,8 @@ export const useCloudFile = () => {
         }
         toast.success(localized["song-saved"])
       } catch (e) {
-        toast.error((e as Error).message)
+        console.error(e)
+        toast.error(localized.operationError)
       }
     },
     async importSong() {
@@ -190,7 +204,8 @@ export const useCloudFile = () => {
         await openFile()
         await saveOrCreateSong()
       } catch (e) {
-        toast.error((e as Error).message)
+        console.error(e)
+        toast.error(localized.operationError)
       }
     },
     async importSongLegacy(e: ChangeEvent<HTMLInputElement>) {
@@ -198,19 +213,21 @@ export const useCloudFile = () => {
         await openSong(e.currentTarget)
         await saveOrCreateSong()
       } catch (e) {
-        toast.error((e as Error).message)
+        console.error(e)
+        toast.error(localized.operationError)
       }
     },
     async exportSong() {
       try {
         if (hasFSAccess) {
-          await saveFileAs(getSong())
+          await saveFileAs(getSong(), localized)
           onUserExplicitAction()
         } else {
           saveSong()
         }
       } catch (e) {
-        toast.error((e as Error).message)
+        console.error(e)
+        toast.error(localized.operationError)
       }
     },
     async publishSong() {

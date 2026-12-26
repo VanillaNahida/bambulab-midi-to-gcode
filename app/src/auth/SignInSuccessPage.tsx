@@ -1,5 +1,6 @@
 import styled from "@emotion/styled"
 import type { FC } from "react"
+import { useLocalization } from "../localize/useLocalization"
 
 const Container = styled.div`
   text-align: center;
@@ -20,11 +21,11 @@ const Text = styled.p`
 `
 
 export const SignInSuccessPage: FC = () => {
+  const t = useLocalization()
   return (
     <Container>
-      <Title>Authentication Successful</Title>
-      <Text>You may now close this page.</Text>
-      <Text>Thank you for using signal.</Text>
+      <Title>{t["success-sign-in"]}</Title>
+      <Text>{t.closePage}</Text>
     </Container>
   )
 }

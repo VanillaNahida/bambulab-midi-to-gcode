@@ -68,11 +68,16 @@ const _RulerContextMenu: FC<RulerContextMenuProps> = ({
       <ContextMenu {...props}>
         <MenuItem onClick={onClickSetLoopStart}>
           <Localized name="set-loop-start" />
-          <HotKey>{envString.cmdOrCtrl}+Click</HotKey>
+          <HotKey>
+            {envString.cmdOrCtrl}+<Localized name="clickAction" />
+          </HotKey>
         </MenuItem>
         <MenuItem onClick={onClickSetLoopEnd}>
           <Localized name="set-loop-end" />
-          <HotKey>Alt+Click</HotKey>
+          <HotKey>
+            Alt+
+            <Localized name="clickAction" />
+          </HotKey>
         </MenuItem>
         <MenuItem onClick={onClickAddTimeSignature}>
           <Localized name="add-time-signature" />

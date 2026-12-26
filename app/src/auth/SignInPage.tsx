@@ -3,7 +3,7 @@ import { type FC, useState } from "react"
 import "firebase/auth"
 import { GithubAuthProvider, GoogleAuthProvider } from "firebase/auth"
 import { auth } from "../firebase/firebase"
-import { Localized } from "../localize/useLocalization"
+import { Localized, useLocalization } from "../localize/useLocalization"
 import { SignInSuccessPage } from "./SignInSuccessPage"
 import { StyledFirebaseAuth } from "./StyledFirebaseAuth"
 
@@ -24,6 +24,7 @@ const Container = styled.div`
 `
 
 export const SignInPage: FC = () => {
+  const t = useLocalization()
   const [isSucceeded, setIsSucceeded] = useState(false)
 
   if (isSucceeded) {
@@ -60,14 +61,14 @@ export const SignInPage: FC = () => {
                     location.assign(url)
                     setIsSucceeded(true)
                   } catch {
-                    alert("Failed to open the app. Please try again.")
+                    alert(t.launchError)
                   }
                 }
                 return false
               },
               signInFailure(error) {
                 console.error(error)
-                alert("Failed to sign in. Please try again.")
+                alert(t.signInError)
               },
             },
             signInFlow: "popup",

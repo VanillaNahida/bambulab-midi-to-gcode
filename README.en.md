@@ -6,7 +6,11 @@ Turn a MIDI score into music played by a 3D printer. This project is a fork of [
 
 The converter encodes pitch, duration, and voice assignments as `M1006` commands. On compatible Bambu Lab printers, the firmware drives the stepper motors to vibrate at different pitches. Separate motors can play the melody, accompaniment, and bass together.
 
-[How a printer plays music](docs/how-it-works.en.md) · [Project architecture](ARCHITECTURE.md)
+[How music playback and cover images work](docs/how-it-works.en.md) · [Project architecture](ARCHITECTURE.md)
+
+Open **How it works** next to **Help** in the web editor for a quick explanation of playback and cover images.
+
+> **Before playback**　Check that your printer and firmware support M1006. Temperature rise and reliability during extended playback have not been fully tested. Avoid long loops, stay nearby and stop if the printer reports an error or vibrates abnormally. The browser remembers your confirmation for both G-code and 3MF in this site's local storage.
 
 ## From MIDI to printer
 

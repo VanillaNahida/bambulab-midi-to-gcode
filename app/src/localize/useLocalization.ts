@@ -7,16 +7,17 @@ export const {
   useCurrentLanguage,
   Localized,
 } = createLocalization(localization, "en", [
-  [/^fr/, "fr"],
-  [/^sk/, "sk"],
-  [/^zh-Hans/, "zh-Hans"],
-  [/^zh-Hant/, "zh-Hant"],
+  [/^ja(?:-|$)/i, "ja"],
+  [/^fr(?:-|$)/i, "fr"],
+  [/^sk(?:-|$)/i, "sk"],
+  [/^zh-Hans/i, "zh-Hans"],
+  [/^zh-Hant/i, "zh-Hant"],
   [/^zh$/, "zh-Hans"],
-  [/^zh-TW$/, "zh-Hant"],
-  [/^zh-HK$/, "zh-Hant"],
-  [/^zh-MO$/, "zh-Hant"],
-  [/^zh-CN$/, "zh-Hans"],
-  [/^zh-SG$/, "zh-Hans"],
+  [/^zh-TW(?:-|$)/i, "zh-Hant"],
+  [/^zh-HK(?:-|$)/i, "zh-Hant"],
+  [/^zh-MO(?:-|$)/i, "zh-Hant"],
+  [/^zh-CN(?:-|$)/i, "zh-Hans"],
+  [/^zh-SG(?:-|$)/i, "zh-Hans"],
 ])
 
 export type Language = keyof typeof localization

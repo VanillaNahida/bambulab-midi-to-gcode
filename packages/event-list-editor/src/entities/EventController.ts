@@ -20,6 +20,7 @@ export type EventValueUpdator = {
 // displayed and edited, independent of the event's own subtype union.
 export type EventController = {
   name: string
+  controllerType?: number
   gate?: EventInputProp & EventValueUpdator
   value?: EventInputProp & EventValueUpdator
 }
@@ -32,6 +33,7 @@ export function getEventController<T extends TrackEvent>(
       switch (e.subtype) {
         case "controller":
           return {
+            controllerType: e.controllerType,
             name:
               controllerTypeString(e.controllerType) ?? `CC${e.controllerType}`,
             value: {

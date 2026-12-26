@@ -1,6 +1,7 @@
 import { type Song, songFromMidi, songToMidi } from "@signal-app/core"
 import { rememberImportedFileName } from "../features/gcode-export/lib/songFileName"
 import { basename } from "../helpers/path"
+import { useLocalization } from "../localize/useLocalization"
 import { writeFile } from "../services/fs-helper"
 import { useSetSong } from "./song"
 
@@ -14,6 +15,7 @@ export const hasFSAccess =
   !disableFileSystem
 
 export const useOpenFile = () => {
+  const t = useLocalization()
   const setSong = useSetSong()
 
   return async () => {
@@ -23,7 +25,7 @@ export const useOpenFile = () => {
         await window.showOpenFilePicker({
           types: [
             {
-              description: "MIDI file",
+              description: t.midiFile,
               accept: { "audio/midi": [".mid", ".midi"] },
             },
           ],
@@ -33,7 +35,7 @@ export const useOpenFile = () => {
       if ((ex as Error).name === "AbortError") {
         return
       }
-      const msg = "An error occured trying to open the file."
+      const msg = t.fileOpenError
       console.error(msg, ex)
       alert(msg)
       return
@@ -79,10 +81,13 @@ export const songFromArrayBuffer = (
   return song
 }
 
-export const saveFile = async (song: Song) => {
+export const saveFile = async (
+  song: Song,
+  t: ReturnType<typeof useLocalization>,
+) => {
   const fileHandle = song.fileHandle
   if (fileHandle === null) {
-    await saveFileAs(song)
+    await saveFileAs(song, t)
     return
   }
 
@@ -92,17 +97,20 @@ export const saveFile = async (song: Song) => {
     song.isSaved = true
   } catch (e) {
     console.error(e)
-    alert("unable to save file")
+    alert(t.fileSaveError)
   }
 }
 
-export const saveFileAs = async (song: Song) => {
+export const saveFileAs = async (
+  song: Song,
+  t: ReturnType<typeof useLocalization>,
+) => {
   let fileHandle: FileSystemFileHandle | null = null
   try {
     fileHandle = await window.showSaveFilePicker({
       types: [
         {
-          description: "MIDI file",
+          description: t.midiFile,
           accept: { "audio/midi": [".mid"] },
         },
       ],
@@ -111,7 +119,7 @@ export const saveFileAs = async (song: Song) => {
     if ((ex as Error).name === "AbortError") {
       return
     }
-    const msg = "An error occured trying to open the file."
+    const msg = t.fileSaveError
     console.error(msg, ex)
     alert(msg)
     return
@@ -126,7 +134,7 @@ export const saveFileAs = async (song: Song) => {
     song.name = getNameFromPathOrName(fileHandle.name)
     song.isSaved = true
   } catch (ex) {
-    const msg = "Unable to save file."
+    const msg = t.fileSaveError
     console.error(msg, ex)
     alert(msg)
     return

@@ -1,22 +1,19 @@
-import { type FC, useMemo } from "react"
+import type { FC } from "react"
 import { Helmet } from "react-helmet-async"
 import { useSong } from "../../hooks/useSong"
+import {
+  useCurrentLanguage,
+  useLocalization,
+} from "../../localize/useLocalization"
 
 export const Head: FC = () => {
+  const t = useLocalization()
   const { filepath, name, isSaved } = useSong()
 
-  const songName = useMemo(() => {
-    if (filepath.length > 0) {
-      return filepath
-    }
-    if (name.length > 0) {
-      return name
-    }
-    return "New song"
-  }, [filepath, name])
+  const songName = filepath || name || t["untitled-song"]
 
   return (
-    <Helmet>
+    <Helmet htmlAttributes={{ lang: useCurrentLanguage() }}>
       <title>{`${songName}${isSaved ? "" : " *"} - signal`}</title>
     </Helmet>
   )

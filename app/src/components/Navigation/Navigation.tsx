@@ -1,6 +1,7 @@
 import styled from "@emotion/styled"
 import { Tooltip } from "@signal-app/ui"
 import Help from "mdi-react/HelpCircleIcon"
+import Lightbulb from "mdi-react/LightbulbOutlineIcon"
 import Settings from "mdi-react/SettingsIcon"
 import React, {
   type CSSProperties,
@@ -8,6 +9,7 @@ import React, {
   type MouseEvent,
   useCallback,
 } from "react"
+import { PrinterGuide } from "../../features/gcode-export/PrinterGuide"
 import { getPlatform, isRunningInElectron } from "../../helpers/platform"
 import { useRootView } from "../../hooks/useRootView"
 import { useRouter } from "../../hooks/useRouter"
@@ -15,7 +17,7 @@ import ArrangeIcon from "../../images/icons/arrange.svg"
 import PianoIcon from "../../images/icons/piano.svg"
 import TempoIcon from "../../images/icons/tempo.svg"
 import { envString } from "../../localize/envString"
-import { Localized } from "../../localize/useLocalization"
+import { Localized, useLocalization } from "../../localize/useLocalization"
 import { EditMenuButton } from "./EditMenuButton"
 import { FileMenuButton } from "./FileMenuButton"
 
@@ -51,6 +53,13 @@ export const Tab = styled.div`
   cursor: pointer;
   -webkit-app-region: none;
 
+  &:where(button) {
+    background: transparent;
+    border-inline: 0;
+    border-bottom: 0;
+    font-family: inherit;
+  }
+
   &.active {
     color: var(--color-text);
     background: var(--color-background);
@@ -67,6 +76,8 @@ export const Tab = styled.div`
   }
 }
 `
+
+const GuideButton = Tab.withComponent("button")
 
 export const TabTitle = styled.span`
   margin-left: 0.5rem;
@@ -88,6 +99,8 @@ export const IconStyle: CSSProperties = {
 
 const _Navigation: FC = () => {
   const { setOpenSettingDialog, setOpenHelpDialog } = useRootView()
+  const [guideOpen, setGuideOpen] = React.useState(false)
+  const t = useLocalization()
   const { path, setPath } = useRouter()
 
   const onClickPianoRollTab = useCallback(
@@ -202,6 +215,18 @@ const _Navigation: FC = () => {
               <Localized name="settings" />
             </TabTitle>
           </Tab>
+
+          <GuideButton
+            type="button"
+            aria-label={t.printerGuide}
+            title={t.printerGuide}
+            aria-haspopup="dialog"
+            onClick={() => setGuideOpen(true)}
+          >
+            <Lightbulb style={IconStyle} />
+            <TabTitle>{t.printerGuide}</TabTitle>
+          </GuideButton>
+          {guideOpen && <PrinterGuide close={() => setGuideOpen(false)} />}
 
           <Tab onClick={onClickHelp}>
             <Help style={IconStyle} />

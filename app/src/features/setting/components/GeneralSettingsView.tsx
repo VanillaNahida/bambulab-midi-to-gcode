@@ -17,20 +17,20 @@ import { ThemeName } from "../../../theme/ThemeName"
 import { useSettings } from "../hooks/useSettings"
 
 interface LanguageItem {
-  label: string
   language: Language
 }
 
 const LanguageSelect: FC = () => {
   const { language, setLanguage } = useSettings()
   const currentLanguage = useCurrentLanguage()
+  const names = new Intl.DisplayNames([currentLanguage], { type: "language" })
   const items: LanguageItem[] = [
-    { label: "English", language: "en" },
-    { label: "French", language: "fr" },
-    { label: "Japanese", language: "ja" },
-    { label: "Slovak", language: "sk" },
-    { label: "Chinese (Simplified)", language: "zh-Hans" },
-    { label: "Chinese (Traditional)", language: "zh-Hant" },
+    { language: "en" },
+    { language: "fr" },
+    { language: "ja" },
+    { language: "sk" },
+    { language: "zh-Hans" },
+    { language: "zh-Hant" },
   ]
   return (
     <Label>
@@ -42,7 +42,7 @@ const LanguageSelect: FC = () => {
       >
         {items.map((item) => (
           <option key={item.language} value={item.language}>
-            {item.label}
+            {names.of(item.language)}
           </option>
         ))}
       </Select>

@@ -53,7 +53,7 @@ export const LinkShare: FC<LinkShareProps> = ({ url, text }) => {
         <WeiboShareButton url={url} title={text}>
           <WeiboIcon size={32} round />
         </WeiboShareButton>
-        <EmailShareButton url={url} subject="Check out this song on signal">
+        <EmailShareButton url={url} subject={text.split("\n")[0]}>
           <EmailIcon size={32} round />
         </EmailShareButton>
       </Buttons>

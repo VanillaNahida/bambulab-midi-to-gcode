@@ -3,6 +3,7 @@ import { useAtomCallback } from "jotai/utils"
 import { useCallback, useEffect, useSyncExternalStore } from "react"
 import { usePlayer } from "../../../hooks/usePlayer"
 import { useStores } from "../../../hooks/useStores"
+import { useLocalization } from "../../../localize/useLocalization"
 import MIDIDeviceOutput from "../../../services/MIDIDeviceOutput"
 
 export interface Device {
@@ -24,6 +25,7 @@ export function MIDIDeviceProvider({
 }
 
 export function useMIDIDevice() {
+  const t = useLocalization()
   const { midiDeviceStore, midiInput } = useStores()
 
   const inputs = useAtomValue(inputsAtom)
@@ -54,6 +56,7 @@ export function useMIDIDevice() {
   const outputDevices: Device[] = [
     {
       ...factorySound,
+      name: t.factorySound,
       isEnabled: isFactorySoundEnabled,
     },
     ...outputs.map((device) => ({
@@ -139,7 +142,6 @@ const formatName = (device: MIDIPort) =>
 
 const factorySound = {
   id: "signal-midi-app",
-  name: "Signal Factory Sound",
   isConnected: true,
 }
 

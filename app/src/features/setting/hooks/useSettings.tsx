@@ -25,10 +25,15 @@ export function useSettings() {
 const settingStorageAtom = atomWithStorage<{
   language: Language | null
   showNoteLabels: boolean
-}>("SettingStore", {
-  language: null,
-  showNoteLabels: true,
-})
+}>(
+  "SettingStore",
+  {
+    language: null,
+    showNoteLabels: true,
+  },
+  undefined,
+  { getOnInit: true },
+)
 const themeStorageAtom = atomWithStorage<{
   themeType: ThemeType
 }>("ThemeStore", {

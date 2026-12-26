@@ -19,12 +19,6 @@ export const MOTOR_TO_VOICE: Record<Motor, Voice> = {
   Z: "bass",
 }
 
-export const VOICE_LABEL: Record<Voice, string> = {
-  melody: "Melody (X)",
-  chord: "Chord (Y)",
-  bass: "Bass (Z)",
-}
-
 export const toMotor = (voice: Voice): Motor => VOICE_TO_MOTOR[voice]
 
 export const emptyVoices = (): Set<Voice> => new Set<Voice>()

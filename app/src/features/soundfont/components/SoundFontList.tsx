@@ -69,7 +69,8 @@ export const SoundFontList: FC = () => {
             try {
               await load(file.id)
             } catch (e) {
-              toast.error((e as Error).message)
+              console.error(e)
+              toast.error(localized.operationError)
             } finally {
               setIsLoading(false)
             }

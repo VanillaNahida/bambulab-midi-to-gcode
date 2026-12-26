@@ -44,7 +44,9 @@ export const SignInDialogContent: FC<SignInDialogContentProps> = ({
     <Dialog open={open} onOpenChange={onClose} style={{ minWidth: "20rem" }}>
       <DialogTitle>
         <Localized name="sign-in" />
-        <BetaLabel>Beta</BetaLabel>
+        <BetaLabel>
+          <Localized name="betaTag" />
+        </BetaLabel>
       </DialogTitle>
       <DialogContent>
         <Alert severity="info">

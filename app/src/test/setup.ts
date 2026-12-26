@@ -4,8 +4,8 @@ import { beforeAll } from "vitest"
 beforeAll(() => {
   // Mock navigator.language
   Object.defineProperty(globalThis.navigator, "language", {
-    value: "en",
-    writable: true,
+    get: () => "en",
+    configurable: true,
   })
 
   // Mock location

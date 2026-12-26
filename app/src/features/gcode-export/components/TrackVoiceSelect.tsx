@@ -2,8 +2,9 @@ import styled from "@emotion/styled"
 import type { TrackId } from "@signal-app/core"
 import { Menu } from "@signal-app/ui"
 import { type FC, type MouseEvent, useCallback } from "react"
+import { useLocalization } from "../../../localize/useLocalization"
 import { useTrackVoices } from "../hooks/useTrackVoices"
-import { VOICE_LABEL, VOICE_TO_MOTOR, VOICES, type Voice } from "../lib/voice"
+import { VOICE_TO_MOTOR, VOICES, type Voice } from "../lib/voice"
 
 export type TrackVoiceSelectProps = {
   trackId: TrackId
@@ -67,6 +68,7 @@ const voiceLabel = (voices: ReadonlySet<Voice>): string =>
  */
 export const TrackVoiceSelect: FC<TrackVoiceSelectProps> = ({ trackId }) => {
   const { voicesOf, toggleVoice, clearVoices } = useTrackVoices()
+  const t = useLocalization()
   const selected = voicesOf(trackId)
   const label = voiceLabel(selected)
 
@@ -94,10 +96,7 @@ export const TrackVoiceSelect: FC<TrackVoiceSelectProps> = ({ trackId }) => {
     <Wrapper onMouseDown={stopPropagation} onClick={stopPropagation}>
       <Menu
         trigger={
-          <TriggerButton
-            data-active={selected.size > 0}
-            title="Motor voice used by this track"
-          >
+          <TriggerButton data-active={selected.size > 0} title={t.motorVoice}>
             {label.length > 0 ? label : "—"}
           </TriggerButton>
         }
@@ -105,12 +104,12 @@ export const TrackVoiceSelect: FC<TrackVoiceSelectProps> = ({ trackId }) => {
         {VOICES.map((voice) => (
           <Item key={voice} onClick={onClickVoice(voice)}>
             <Check>{selected.has(voice) ? "✓" : ""}</Check>
-            {VOICE_LABEL[voice]}
+            {t[voice]} ({VOICE_TO_MOTOR[voice]})
           </Item>
         ))}
         <Item onClick={onClickClear}>
           <Check />
-          Clear
+          {t.clearVoices}
         </Item>
       </Menu>
     </Wrapper>

@@ -24,7 +24,7 @@ export function useBLEMIDIDevice() {
   )
   const inputDevices: Device[] = btInputs.map((d) => ({
     id: d.id,
-    name: d.name ?? "Bluetooth MIDI Device",
+    name: d.name ?? "Bluetooth MIDI",
     isConnected: btInputs.some((i) => i.id === d.id),
     isEnabled: btEnabledInputs[d.id],
     isBluetooth: true,

@@ -26,7 +26,9 @@ export const SoundFontScanPathList: FC = () => {
     <>
       {scanPaths.length === 0 && (
         <p>
-          <i>No scan paths</i>
+          <i>
+            <Localized name="noScanPaths" />
+          </i>
         </p>
       )}
       {scanPaths.map((path) => (

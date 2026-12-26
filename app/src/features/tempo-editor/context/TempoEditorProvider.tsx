@@ -5,6 +5,7 @@ import { createBeatsScope } from "../../../hooks/useBeats"
 import { createQuantizerScope } from "../../../hooks/useQuantizer"
 import { useStores } from "../../../hooks/useStores"
 import { createTickScrollScope } from "../../../hooks/useTickScroll"
+import { Localized } from "../../../localize/useLocalization"
 import {
   TempoEditorContext,
   TempoEditorStoreContext,
@@ -44,7 +45,11 @@ export function TempoEditorProvider({
   )
 
   if (tempoEditor === undefined) {
-    return <div>No conductor track found</div>
+    return (
+      <div>
+        <Localized name="missingConductor" />
+      </div>
+    )
   }
 
   return (

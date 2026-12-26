@@ -2,9 +2,11 @@ import { useToast } from "dialog-hooks"
 import { useCallback } from "react"
 import { downloadBlob } from "../../../helpers/Downloader"
 import { useSong } from "../../../hooks/useSong"
+import { useLocalization } from "../../../localize/useLocalization"
 import { gcodeFileName, toExportInput } from "../lib/songAdapter"
 import { songToGcode } from "../lib/songToGcode"
 import type { Voice } from "../lib/voice"
+import { usePrinterNotice } from "./usePrinterNotice"
 import { useTrackVoices } from "./useTrackVoices"
 
 export type GcodeFile = {
@@ -14,6 +16,8 @@ export type GcodeFile = {
 }
 
 export const useExportGcode = () => {
+  const t = useLocalization()
+  const confirmExport = usePrinterNotice()
   const toast = useToast()
   const { getSong } = useSong()
   const { assignment, assignmentCount } = useTrackVoices()
@@ -28,9 +32,7 @@ export const useExportGcode = () => {
     // The official converter silently writes an empty file when no track is
     // assigned to a voice, so the printer plays nothing. Never do that.
     if (assignmentCount === 0) {
-      toast.error(
-        "Assign at least one track to a voice (Melody / Chord / Bass) before exporting G-code.",
-      )
+      toast.error(t.assignVoice)
       return null
     }
 
@@ -41,7 +43,7 @@ export const useExportGcode = () => {
     const result = songToGcode(input)
 
     if (result.sliceCount === 0 || result.soundingSliceCount === 0) {
-      toast.error("The assigned tracks contain no notes.")
+      toast.error(t.emptyVoice)
       return null
     }
 
@@ -50,17 +52,17 @@ export const useExportGcode = () => {
       text: result.text,
       fileName: gcodeFileName(song),
     }
-  }, [assignment, assignmentCount, getSong, toast])
+  }, [assignment, assignmentCount, getSong, toast, t])
 
   /** Web export: downloads the file. */
-  const exportGcode = useCallback(() => {
+  const exportGcode = useCallback(async () => {
     const file = buildGcode()
-    if (file === null) {
+    if (file === null || !(await confirmExport())) {
       return
     }
     downloadBlob(new Blob([file.text], { type: "text/plain" }), file.fileName)
-    toast.success("G-code exported")
-  }, [buildGcode, toast])
+    toast.success(t.gcodeExported)
+  }, [buildGcode, confirmExport, toast, t])
 
   return { buildGcode, exportGcode }
 }
